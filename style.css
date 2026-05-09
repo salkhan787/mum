@@ -1,0 +1,555 @@
+/* 
+  Mother's Day Digital Hug - Design System
+  Theme: Soft, Dreamy, Emotional, and Comforting
+*/
+
+:root {
+  --bg-cream: #FFFDFB;
+  --soft-pink: #FFD1DC;
+  --pastel-lavender: #E6E6FA;
+  --warm-peach: #FFDAB9;
+  --deep-rose: #C08081;
+  --gold-shimmer: #D4AF37;
+  --text-main: #5D4037;
+  --text-soft: #8D6E63;
+  --glass: rgba(255, 255, 255, 0.4);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  --font-hand: 'Dancing Script', cursive;
+  --font-main: 'Montserrat', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--text-main);
+  font-family: var(--font-main);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+  
+/* --- Lucide Icon Defaults --- */
+.lucide {
+  vertical-align: middle;
+  width: 1em;
+  height: 1em;
+  stroke-width: 2px;
+}
+
+/* --- Floating Petals Animation --- */
+.petals-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  background-color: var(--soft-pink);
+  border-radius: 150% 0 150% 0;
+  opacity: 0.6;
+  filter: blur(1px);
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.7;
+  }
+
+  90% {
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* --- Smooth Scrolling --- */
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  min-height: 100vh;
+  padding: 80px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- Hero Section --- */
+.hero {
+  background: linear-gradient(135deg, var(--bg-cream), var(--soft-pink), var(--pastel-lavender));
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.hero h1 {
+  font-family: var(--font-hand);
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  color: var(--deep-rose);
+  text-align: center;
+  margin-bottom: 20px;
+  text-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 1.5s forwards 0.5s;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  color: var(--text-soft);
+  max-width: 600px;
+  text-align: center;
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeInUp 1.5s forwards 1s;
+}
+
+.glowing-btn {
+  padding: 15px 40px;
+  font-size: 1.1rem;
+  background: white;
+  border: none;
+  border-radius: 50px;
+  color: var(--deep-rose);
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255, 182, 193, 0.4);
+  transition: all 0.4s ease;
+  font-weight: 600;
+  text-decoration: none;
+  opacity: 0;
+  animation: fadeInUp 1.5s forwards 1.5s;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.glowing-btn .lucide {
+  width: 24px;
+  height: 24px;
+}
+
+.glowing-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 40px rgba(255, 182, 193, 0.6);
+  background: var(--soft-pink);
+  color: white;
+}
+
+/* --- Open Letter Section --- */
+.letter-section {
+  background: var(--bg-cream);
+}
+
+.letter-paper {
+  background: white;
+  padding: 60px;
+  max-width: 800px;
+  width: 90%;
+  border-radius: 5px;
+  box-shadow: 10px 10px 50px rgba(0, 0, 0, 0.05);
+  position: relative;
+  background-image: linear-gradient(#e1e1e1 1px, transparent 1px);
+  background-size: 100% 2.5rem;
+  line-height: 2.5rem;
+}
+
+.letter-paper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 40px;
+  width: 2px;
+  height: 100%;
+  background: rgba(255, 182, 193, 0.3);
+}
+
+.letter-text {
+  font-family: var(--font-hand);
+  font-size: 1.8rem;
+  color: #444;
+  white-space: pre-wrap;
+}
+
+/* --- Memories Gallery --- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  max-width: 1200px;
+  width: 100%;
+  margin-top: 50px;
+}
+
+.polaroid {
+  background: white;
+  padding: 15px 15px 40px 15px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(50px) rotate(-3deg);
+}
+
+.polaroid.visible {
+  opacity: 1;
+  transform: translateY(0) rotate(var(--rot));
+}
+
+.polaroid img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  background: #eee;
+  display: block;
+}
+
+.polaroid p {
+  font-family: var(--font-hand);
+  text-align: center;
+  margin-top: 15px;
+  font-size: 1.3rem;
+  color: var(--text-soft);
+}
+
+.polaroid:hover {
+  transform: scale(1.05) rotate(0deg) !important;
+  z-index: 10;
+}
+
+/* --- Why Best Mom Cards --- */
+.flashcard-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  max-width: 1000px;
+  width: 100%;
+}
+
+.flashcard {
+  height: 350px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+.flashcard.flipped .flashcard-inner {
+  transform: rotateY(180deg);
+}
+
+.flashcard-front,
+.flashcard-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.flashcard-front {
+  background: var(--pastel-lavender);
+  border: 2px solid white;
+}
+
+.flashcard-back {
+  background: var(--warm-peach);
+  transform: rotateY(180deg);
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+}
+
+.flashcard-front h3 {
+  font-size: 1.5rem;
+  color: var(--deep-rose);
+}
+
+.flashcard-front span {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flashcard-front span .lucide {
+  width: 60px;
+  height: 60px;
+  stroke: var(--deep-rose);
+}
+
+/* --- Awards Section --- */
+.awards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1100px;
+  width: 100%;
+}
+
+.award-card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  box-shadow: var(--shadow);
+  transition: all 0.5s ease;
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.award-card.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.award-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.4));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.award-icon .lucide {
+  width: 60px;
+  height: 60px;
+  stroke: var(--gold-shimmer);
+}
+
+.award-card img {
+  width: 100%;
+  height: 280px;
+  border-radius: 15px;
+  object-fit: cover;
+  margin: 15px 0;
+  background: #f9f9f9;
+}
+
+/* --- Distance Section --- */
+.map-container {
+  width: 100%;
+  max-width: 800px;
+  height: 400px;
+  position: relative;
+  background: var(--glass);
+  border-radius: 30px;
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.point {
+  width: 20px;
+  height: 20px;
+  background: var(--deep-rose);
+  border-radius: 50%;
+  position: absolute;
+  box-shadow: 0 0 20px var(--soft-pink);
+}
+
+.point-photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid white;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  position: absolute;
+  top: -140px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.point-photo.visible {
+  transform: translateX(-50%) scale(1);
+}
+
+.point-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.point::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--deep-rose);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.point.hostel {
+  left: 20%;
+  top: 40%;
+}
+
+.point.home {
+  right: 20%;
+  bottom: 30%;
+}
+
+.label {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 600;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.label .lucide {
+  width: 20px;
+  height: 20px;
+  stroke: var(--deep-rose);
+}
+
+.connection-line {
+  position: absolute;
+  top: 40%;
+  left: 20%;
+  width: 60%;
+  height: 100px;
+  border-top: 3px dashed var(--deep-rose);
+  border-radius: 50%;
+  opacity: 0.5;
+  transform: rotate(10deg);
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+.distance-msg {
+  text-align: center;
+  max-width: 800px;
+  margin-top: 40px;
+  color: var(--text-soft);
+  font-family: var(--font-hand);
+  font-size: 1.6rem;
+  line-height: 1.8;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1.5s ease;
+}
+
+.distance-msg.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Final Reveal --- */
+.final-reveal {
+  background: linear-gradient(to bottom, var(--bg-cream), var(--warm-peach));
+}
+
+#final-msg {
+  display: none;
+  font-family: var(--font-hand);
+  font-size: 2.5rem;
+  color: var(--deep-rose);
+  text-align: center;
+  max-width: 700px;
+}
+
+/* --- Animations --- */
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-title {
+  font-family: var(--font-hand);
+  font-size: 3.5rem;
+  color: var(--deep-rose);
+  margin-bottom: 50px;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 2.5rem;
+  }
+
+  .letter-paper {
+    padding: 30px;
+  }
+
+  .letter-text {
+    font-size: 1.4rem;
+  }
+
+  .map-container {
+    height: 300px;
+  }
+}
